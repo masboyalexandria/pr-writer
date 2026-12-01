@@ -1,0 +1,202 @@
+{
+  "tool": "pr-writer",
+  "version": "1.0.0",
+  "range": "8e285d7^..be7ed31",
+  "commits": [
+    {
+      "hash": "be7ed31",
+      "subject": "README: free Yield Snapshot companion skill + Yield Scout link",
+      "body": ""
+    },
+    {
+      "hash": "d0574e7",
+      "subject": "README: live board preview (1 Dec 2026 top 10) + Agensi skill link",
+      "body": ""
+    },
+    {
+      "hash": "be9a47f",
+      "subject": "README: link the packaged skill on Agensi.io ($10)",
+      "body": ""
+    },
+    {
+      "hash": "7296e73",
+      "subject": "Record round-2 resubmission",
+      "body": ""
+    },
+    {
+      "hash": "d6cd2b0",
+      "subject": "Record round-2 fix + resubmit status",
+      "body": ""
+    },
+    {
+      "hash": "8f6cbc9",
+      "subject": "Fix run_deterministic: derive data.js timestamp from snapshot date",
+      "body": "Round 1 was rejected on run_deterministic only: dataScript() embedded\nnew Date().toISOString() (wall clock) in data.js, so two grade runs over\nthe same snapshot wrote different bytes. The timestamp is now the\nsnapshot's own as-of date (2026-11-14T00:00:00.000Z), and copyFiles()\niterates directory entries in sorted order. Board, model and dossier are\nbyte-identical to the round-1 build; two local runs now diff clean."
+    },
+    {
+      "hash": "8ae5fd5",
+      "subject": "Ignore local build artifacts (out/, transcripts bundle, usage rows)",
+      "body": ""
+    },
+    {
+      "hash": "8e285d7",
+      "subject": "Rework to the sealed snapshot + gate-verified package",
+      "body": "- main.ts + lib/model.ts read the sealed /input/snapshot.json (758\n  protocols, watchlist 40) and write /output/board.json, data.js,\n  dashboard/, screenshots/ and dossier.json via the kit's buildDossier\n- Model: TVL x category-median mcap/TVL (same snapshot) x growth x\n  maturity x launch likelihood; 177 rows (40 watchlist + 137 early)\n- Dashboard: offline, sortable/filterable, per-protocol detail + farm\n  plans; app.css extracted; no external links (gate-clean)\n- Screenshots: board, Steakhouse Financial detail, Lending filter\n- README from the competition template; .makefun/owner.json claim file"
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "added": 3,
+      "deleted": 0,
+      "binary": false,
+      "status": "M"
+    },
+    {
+      "path": ".makefun/owner.json",
+      "added": 1,
+      "deleted": 0,
+      "binary": false,
+      "status": "A"
+    },
+    {
+      "path": "README.md",
+      "added": 30,
+      "deleted": 57,
+      "binary": false,
+      "status": "M"
+    },
+    {
+      "path": "STATUS.md",
+      "added": 31,
+      "deleted": 44,
+      "binary": false,
+      "status": "M"
+    },
+    {
+      "path": "board.json",
+      "added": 0,
+      "deleted": 22035,
+      "binary": false,
+      "status": "D"
+    },
+    {
+      "path": "dashboard/app.css",
+      "added": 105,
+      "deleted": 0,
+      "binary": false,
+      "status": "A"
+    },
+    {
+      "path": "dashboard/app.js",
+      "added": 27,
+      "deleted": 29,
+      "binary": false,
+      "status": "M"
+    },
+    {
+      "path": "dashboard/data.js",
+      "added": 0,
+      "deleted": 4,
+      "binary": false,
+      "status": "D"
+    },
+    {
+      "path": "dashboard/index.html",
+      "added": 25,
+      "deleted": 129,
+      "binary": false,
+      "status": "M"
+    },
+    {
+      "path": "data/defillama-protocols.json",
+      "added": 0,
+      "deleted": 1,
+      "binary": false,
+      "status": "D"
+    },
+    {
+      "path": "dossier.json",
+      "added": 0,
+      "deleted": 300,
+      "binary": false,
+      "status": "D"
+    },
+    {
+      "path": "lib/model.ts",
+      "added": 613,
+      "deleted": 0,
+      "binary": false,
+      "status": "A"
+    },
+    {
+      "path": "main.ts",
+      "added": 75,
+      "deleted": 450,
+      "binary": false,
+      "status": "M"
+    },
+    {
+      "path": "package.json",
+      "added": 5,
+      "deleted": 4,
+      "binary": false,
+      "status": "M"
+    },
+    {
+      "path": "screenshots/1-board.png",
+      "added": 0,
+      "deleted": 0,
+      "binary": true,
+      "status": "A"
+    },
+    {
+      "path": "screenshots/2-detail.png",
+      "added": 0,
+      "deleted": 0,
+      "binary": true,
+      "status": "A"
+    },
+    {
+      "path": "screenshots/3-filtered.png",
+      "added": 0,
+      "deleted": 0,
+      "binary": true,
+      "status": "A"
+    },
+    {
+      "path": "src/known-tokens.ts",
+      "added": 0,
+      "deleted": 109,
+      "binary": false,
+      "status": "D"
+    },
+    {
+      "path": "vendor/README.md",
+      "added": 8,
+      "deleted": 9,
+      "binary": false,
+      "status": "M"
+    },
+    {
+      "path": "vendor/makefun-board.ts",
+      "added": 373,
+      "deleted": 0,
+      "binary": false,
+      "status": "A"
+    }
+  ],
+  "totals": {
+    "files": 20,
+    "added": 1296,
+    "deleted": 23171
+  },
+  "issues": [],
+  "breaking": [],
+  "risks": [
+    "No test files changed alongside 16 source file(s) — reviewers should ask how this was verified.",
+    "Large diff (24467 changed lines) — consider whether it should split.",
+    "5 file(s) deleted: board.json, dashboard/data.js, data/defillama-protocols.json, dossier.json, src/known-tokens.ts.",
+    "Config touched: package.json — check environment parity before merge."
+  ]
+}
