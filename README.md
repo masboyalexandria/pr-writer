@@ -4,6 +4,8 @@
 
 Fixes stuff" is not a pull-request description. PR Writer reads your real branch diff and drafts What, Why, Changes, Testing and Risks — every number counted from git, and an honest flag when no tests changed. No invented test plans.
 
+**Get it free on Agensi:** [PR Description Writer](https://www.agensi.io/r/MASBOY?to=/skills/pr-description-writer-from-diff-to-review-ready) (affiliate link) · **All 22 skills:** [Mas Boy on Agensi](https://www.agensi.io/r/MASBOY?to=/creators/masboyalexandria)
+
 ## Install
 
 ```sh
